@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
+@theme {
+  --color-surface: #f7f9fb;
+  --color-surface-container-low: #f2f4f6;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-highest: #e0e3e5;
+
+  --color-primary: #D1237A; /* Blossom Pink */
+  --color-primary-container: #FFD9E8;
+  --color-on-primary: #FFFFFF;
+
+  --color-secondary: #00A6D6; /* Bubbles Blue */
+  --color-secondary-container: #C4EFFF;
+  
+  --color-tertiary: #00B14F; /* Buttercup Green */
+  --color-tertiary-container: #C6F5D6;
+
+  --color-outline-variant: #b0b5b9;
+  
+  --font-sans: var(--font-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility glass-panel {
+  background-color: color-mix(in srgb, var(--color-surface-container-lowest) 70%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0px 20px 40px rgba(0, 102, 138, 0.06);
+}
+
+@utility ghost-border {
+  border: 1px solid color-mix(in srgb, var(--color-outline-variant) 15%, transparent);
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  background-color: var(--color-surface);
+  color: #1a1c1e;
+  font-family: var(--font-sans);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html, body {
+  height: 100%;
 }
